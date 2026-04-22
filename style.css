@@ -1,0 +1,331 @@
+:root {
+    --navy: #050c1a;
+    --navy-light: #0d1b33;
+    --primary: #0062ff;
+    --accent: #00d4ff;
+    --success: #10b981;
+    --text: #f0f4f8;
+    --gray: #94a3b8;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+/* Ajuste de contenedores para evitar desbordamiento */
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px; /* Reducimos un poco el padding lateral */
+    width: 100%;
+    overflow-x: hidden; /* Evita que el contenido interno "empuje" hacia afuera */
+}
+/* Navbar Sticky */
+/* Header Adaptable */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5, 12, 26, 0.98); /* Un poco más opaco para legibilidad */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    width: 100%;
+}
+.nav-container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 0; /* Reducimos padding vertical para compensar el alto del logo */
+}
+.logo img {
+    height: 80px; /* Tu medida preferida */
+    width: auto;
+    display: block;
+    max-width: 100%; /* Evita que el logo sea más ancho que la pantalla en celulares mini */
+}
+.nav-links a { color: var(--gray); text-decoration: none; margin-left: 30px; font-size: 0.9rem; transition: 0.3s; font-weight: 600; }
+.nav-links a:hover { color: var(--primary); }
+.nav-btn { background: var(--primary); color: white !important; padding: 10px 20px; border-radius: 8px; font-weight: 700; }
+
+/* Hero */
+.hero { text-align: center; padding: 80px 0; background: radial-gradient(circle at center, #0d1b33 0%, #050c1a 100%); }
+h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; margin: 25px 0; color: var(--white); }
+.gradient-text { background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.subheadline { font-size: 1.2rem; color: var(--gray); max-width: 750px; margin: 0 auto 50px; }
+.badge { background: rgba(0, 98, 255, 0.2); border: 1px solid var(--primary); padding: 8px 18px; border-radius: 50px; font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+
+.software-frame { margin-top: 50px; background: #0f172a; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 50px 100px rgba(0,0,0,0.8); overflow: hidden; }
+.window-header { display: flex; padding: 12px; border-bottom: 1px solid #1e293b; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+.main-screenshot { width: 100%; display: block; filter: brightness(0.95); }
+
+/* Secciones Generales */
+section { padding: 100px 0; }
+.section-title { text-align: center; margin-bottom: 50px; font-size: 2.2rem; color: var(--white); font-weight: 800; }
+
+/* Dolor */
+.pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.pain-item { background: var(--navy-light); padding: 30px; border-radius: 15px; border-left: 4px solid var(--primary); transition: 0.3s; }
+.pain-item span { display: block; font-weight: 800; color: var(--primary); font-size: 1.2rem; margin-bottom: 10px; }
+
+/* Perfiles (Contador / Empresario) */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+.profile-card { background: var(--navy-light); padding: 40px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.05); }
+.profile-card h3 { font-size: 1.8rem; margin-bottom: 10px; color: var(--white); }
+.profile-lead { color: var(--accent); font-weight: 600; margin-bottom: 25px; font-size: 0.9rem; }
+.check-list { list-style: none; }
+.check-list li { margin-bottom: 12px; padding-left: 25px; position: relative; color: var(--gray); font-size: 0.95rem; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 900; }
+
+/* Features Grid (Iconos) */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+.f-item { text-align: center; padding: 30px; border-radius: 20px; background: rgba(255,255,255,0.02); transition: 0.3s; }
+.f-item:hover { background: rgba(0, 98, 255, 0.08); transform: translateY(-4px); }
+.f-item i { font-size: 2rem; display: block; margin-bottom: 15px; font-style: normal; }
+.f-item h4 { margin-bottom: 10px; color: var(--white); }
+.f-item p { font-size: 0.85rem; color: var(--gray); }
+
+/* ROI Section */
+.roi-section { background: linear-gradient(135deg, #0d1b33 0%, #001a4d 100%); border-bottom: 1px solid var(--primary); }
+.roi-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; max-width: 900px; margin: 0 auto; }
+.big-number { font-size: 6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.roi-highlight { color: var(--accent) !important; font-weight: 800; font-size: 1.3rem; }
+
+/* Pricing Table (Blanco) */
+.pricing { background: #ffffff; color: #0f172a; border-radius: 60px 60px 0 0; text-align: center; }
+.pricing h2 { color: var(--navy); }
+.founder-badge { display: inline-block; background: #fee2e2; color: #ef4444; padding: 10px 25px; border-radius: 50px; font-weight: 800; margin-bottom: 60px; font-size: 0.85rem; }
+.price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; align-items: start; }
+.p-card { background: #f8fafc; padding: 50px 35px; border-radius: 30px; border: 1px solid #e2e8f0; position: relative; display: flex; flex-direction: column; transition: 0.3s; }
+.p-card.featured { border: 3px solid var(--primary); transform: scale(1.05); z-index: 5; background: white; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+.popular-label { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 6px 25px; border-radius: 50px; font-weight: 800; font-size: 0.75rem; }
+.old-price { text-decoration: line-through; color: #94a3b8; font-size: 1.1rem; }
+.new-price { font-size: 3.2rem; font-weight: 800; color: var(--navy); margin: 5px 0; }
+.features-list { list-style: none; margin: 30px 0; text-align: left; flex-grow: 1; }
+.features-list li { padding-left: 28px; position: relative; margin-bottom: 12px; color: #334155; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; font-size: 0.9rem; }
+.features-list li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 900; }
+.btn-select { display: block; padding: 18px; background: #e2e8f0; border-radius: 12px; text-decoration: none; font-weight: 800; color: var(--navy); transition: 0.3s; }
+.btn-select.active { background: var(--primary); color: white; }
+
+/* FAQ & Requisitos */
+.faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+.faq-item { background: var(--navy-light); padding: 25px; border-radius: 15px; }
+.faq-item h4 { color: var(--accent); margin-bottom: 10px; }
+.requirements { background: var(--navy-light); text-align: center; }
+.req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin: 30px auto; }
+
+/* CTA Final */
+.cta-final { background: linear-gradient(135deg, #050c1a 0%, #0d1b33 50%, #050c1a 100%); text-align: center; border-top: 1px solid rgba(0, 98, 255, 0.3); }
+.btn-main { background: var(--primary); color: white; padding: 20px 45px; border-radius: 50px; text-decoration: none; font-weight: 800; display: inline-block; transition: 0.3s; }
+.btn-main:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,98,255,0.4); }
+
+footer { padding: 50px 0; text-align: center; color: var(--gray); background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); }
+
+.social-links a {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.social-links a:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+.footer a {
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: var(--white) !important;
+}
+
+@media (max-width: 992px) {
+    .p-card.featured { transform: none; margin: 20px 0; }
+    .roi-grid { grid-template-columns: 1fr; text-align: center; }
+	.nav-container {
+        flex-direction: column; /* Apila logo y links en vertical si no caben */
+        gap: 15px;
+        padding: 15px 0;
+    }
+    
+    .nav-links {
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .nav-links a {
+        margin: 0;
+        font-size: 0.8rem; /* Texto un poco más chico en móvil */
+    }
+
+    /* Fix para el ancho total de la página */
+    body, html {
+        overflow-x: hidden; /* Garantiza que nada se salga por la derecha */
+        position: relative;
+    }
+
+    h1 {
+        font-size: 1.8rem; /* Título más manejable en móvil */
+    }
+    
+    .logo img {
+        height: 60px; /* En móvil 80px puede ser mucho, 60px es el punto dulce */
+    }
+}
+
+
+/* Contenedor principal de la calculadora */
+.calculator-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide en dos columnas */
+    gap: 40px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    margin-top: 30px;
+    align-items: start;
+    text-align: left; /* Alineación a la izquierda para mejor lectura */
+}
+
+/* Ajustes para los controles (sliders) */
+.control-item {
+    margin-bottom: 30px;
+}
+
+.label-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.label-box label {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.label-box span {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #2563eb; /* Azul de tu botón */
+}
+
+/* Estilo para los Sliders modernos */
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    appearance: none;
+    accent-color: #2563eb;
+}
+
+/* Tarjeta del Resumen (Derecha) */
+.calc-total-card {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.calc-total-card h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 15px;
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    color: #64748b;
+}
+
+.line.green {
+    color: #16a34a;
+    font-weight: 600;
+    background: #dcfce7;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.line-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 20px 0;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .calculator-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Contenedor de los Sliders */
+.control-item {
+    margin-bottom: 35px;
+    padding: 15px;
+    background: #fdfdfd;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+}
+
+/* Estilo de la barra (track) */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    outline: none;
+    margin: 15px 0;
+}
+
+/* El círculo de control (thumb) */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: #2563eb; /* Azul IFRAT */
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    transition: all 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: #1d4ed8;
+}
+
+/* Etiquetas de ahorro */
+.tag-save {
+    display: inline-block;
+    background: #dcfce7;
+    color: #16a34a;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Ecosistema */
+.ecosystem { padding: 100px 0; background: var(--navy); }
+.eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.eco-card { background: rgba(255,255,255,0.05); padding: 50px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); }
+.eco-card h4 { color: white; font-size: 1.5rem; margin-bottom: 15px; }
+.eco-card p { color: #94a3b8; margin-bottom: 30px; }
+.btn-outline { color: var(--primary); text-decoration: none; font-weight: 700; border: 1px solid var(--primary); padding: 10px 20px; border-radius: 8px; }
+.tag-here { color: var(--success); font-weight: 800; }
